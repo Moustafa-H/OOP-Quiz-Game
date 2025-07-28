@@ -1,0 +1,198 @@
+{
+  "0": {
+    "text": "Which country is famous for inventing pizza?",
+    "correct": "Italy",
+    "answers": {
+      "0": "France",
+      "1": "Italy",
+      "2": "Greece",
+      "3": "Turkey",
+      "4": "Egypt"
+    }
+  },
+  "1": {
+    "text": "Which ocean lies on the west coast of the United States?",
+    "correct": "Pacific Ocean",
+    "answers": {
+      "0": "Atlantic Ocean",
+      "1": "Indian Ocean",
+      "2": "Arctic Ocean",
+      "3": "Pacific Ocean"
+    }
+  },
+  "2": {
+    "text": "Was Albert Einstein awarded a Nobel Prize for the theory of relativity?",
+    "correct": "False",
+    "answers": {
+      "0": "True",
+      "1": "False"
+    }
+  },
+  "3": {
+    "text": "How many planets are in the solar system?",
+    "correct": "8",
+    "answers": {
+      "0": "7",
+      "1": "8",
+      "2": "9",
+      "3": "10",
+      "4": "6"
+    }
+  },
+  "4": {
+    "text": "What is the capital city of Canada?",
+    "correct": "Ottawa",
+    "answers": {
+      "0": "Toronto",
+      "1": "Vancouver",
+      "2": "Montreal",
+      "3": "Ottawa"
+    }
+  },
+  "5": {
+    "text": "Which one is a search engine?",
+    "correct": "Google",
+    "answers": {
+      "0": "Facebook",
+      "1": "Google",
+      "2": "Twitter",
+      "3": "YouTube",
+      "4": "Instagram",
+      "5": "LinkedIn"
+    }
+  },
+  "6": {
+    "text": "Which one of these movies is a science fiction film?",
+    "correct": "Interstellar",
+    "answers": {
+      "0": "Interstellar",
+      "1": "Titanic"
+    }
+  },
+  "7": {
+    "text": "Which animals are known to have pouch for carrying babies?",
+    "correct": "Kangaroo",
+    "answers": {
+      "0": "Lion",
+      "1": "Kangaroo",
+      "2": "Bear",
+      "3": "Whale"
+    }
+  },
+  "8": {
+    "text": "Which one of these companies is a car manufacturer?",
+    "correct": "Ford",
+    "answers": {
+      "0": "Intel",
+      "1": "Ford",
+      "2": "Microsoft",
+      "3": "Netflix"
+    }
+  },
+  "9": {
+    "text": "Which of these countries is landlocked?",
+    "correct": "Switzerland",
+    "answers": {
+      "0": "Italy",
+      "1": "Portugal",
+      "2": "Switzerland",
+      "3": "Japan"
+    }
+  },
+  "10": {
+    "text": "Is Australia both a country and a continent?",
+    "correct": "True",
+    "answers": {
+      "0": "True",
+      "1": "False"
+    }
+  },
+  "11": {
+    "text": "What is H2O commonly known as?",
+    "correct": "Water",
+    "answers": {
+      "0": "Hydrogen",
+      "1": "Oxygen",
+      "2": "Water",
+      "3": "Salt"
+    }
+  },
+  "12": {
+    "text": "What is the capital city of Japan?",
+    "correct": "Tokyo",
+    "answers": {
+      "0": "Kyoto",
+      "1": "Osaka",
+      "2": "Tokyo"
+    }
+  },
+  "13": {
+    "text": "Which of these is not a programming language?",
+    "correct": "Blender",
+    "answers": {
+      "0": "Python",
+      "1": "Ruby",
+      "2": "Blender",
+      "3": "Go"
+    }
+  },
+  "14": {
+    "text": "Which organ is responsible for pumping blood throughout the body?",
+    "correct": "Heart",
+    "answers": {
+      "0": "Lungs",
+      "1": "Kidneys",
+      "2": "Heart",
+      "3": "Liver"
+    }
+  },
+  "15": {
+    "text": "What is the hardest natural substance on Earth?",
+    "correct": "Diamond",
+    "answers": {
+      "0": "Steel",
+      "2": "Diamond",
+      "3": "Quartz"
+    }
+  },
+  "16": {
+    "text": "How many degrees are in a right angle?",
+    "correct": "90",
+    "answers": {
+      "0": "45",
+      "1": "90",
+      "2": "180",
+      "3": "360"
+    }
+  },
+  "17": {
+    "text": "Which of the following is a renewable energy source?",
+    "correct": "Solar",
+    "answers": {
+      "0": "Coal",
+      "1": "Oil",
+      "2": "Solar"
+    }
+  },
+  "18": {
+    "text": "Which number is a multiple of 5?",
+    "correct": "25",
+    "answers": {
+      "0": "12",
+      "1": "18",
+      "2": "25",
+      "3": "33"
+    }
+  },
+  "19": {
+    "text": "What is the freezing point of water in Celsius?",
+    "correct": "0",
+    "answers": {
+      "0": "-10",
+      "1": "0",
+      "2": "10",
+      "3": "32",
+      "4": "100"
+    }
+  }
+}

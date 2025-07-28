@@ -27,6 +27,10 @@ public class Question {
         return _possibleAnswers.get(index);
     }
 
+    public int getPossibleAnswersSize() {
+        return _possibleAnswers.size();
+    }
+
     public void shuffleAnswers() {
         Collections.shuffle(_possibleAnswers);
     }

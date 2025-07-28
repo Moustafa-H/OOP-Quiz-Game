@@ -1,42 +1,31 @@
 package org.example;
 
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 public class QuizApplication {
+    static final int NUMBER_OF_QUESTIONS = 5;
     static Quiz quiz = new Quiz();
     static User user;
     static Scanner scanner = new Scanner(System.in);
 
     static void addQuestions() {
-        quiz.addQuestion(new Question(
-                "q1 text",
-                "ans2",
-                "ans1", "ans2", "ans3", "ans4"
-        ));
-        quiz.addQuestion(new Question(
-                "q2 text",
-                "ans1",
-                "ans1", "ans2", "ans3", "ans4"
-        ));
-        quiz.addQuestion(new Question(
-                "q3 text",
-                "ans4",
-                "ans1", "ans2", "ans3", "ans4"
-        ));
-        quiz.addQuestion(new Question(
-                "q4 text",
-                "ans2",
-                "ans1", "ans2", "ans3", "ans4"
-        ));
-        quiz.addQuestion(new Question(
-                "q5 text",
-                "ans3",
-                "ans1", "ans2", "ans3", "ans4"
-        ));
+        JsonFileReader jsonFileReader = new JsonFileReader();
+        List<Map<String, Object>> mapList = jsonFileReader.getQuestionMap();
+
+        for (Map<String, Object> currentMap : mapList) {
+            quiz.addQuestion(new Question(
+                    currentMap.get("text").toString(),
+                    currentMap.get("correct").toString(),
+                    ((List<?>)currentMap.get("answers")).stream().map(Object::toString).toArray(String[]::new)
+            ));
+        }
     }
 
     static void seeAnswers() {
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < NUMBER_OF_QUESTIONS; i++) {
             Question currentQuestion = quiz.getQuestion(i);
             var userAnswer = currentQuestion.getPossibleAnswer(user.getAnswer(i));
             var correctAnswer = currentQuestion.getCorrectAnswer();
@@ -55,22 +44,30 @@ public class QuizApplication {
     static void gameLoop() {
         quiz.shuffleQuestions(); // randomize
 
-        // get first 5 random question
-        for (int i = 0; i < 5; i++) {
+        // get first x random questions
+        for (int i = 0; i < NUMBER_OF_QUESTIONS; i++) {
             Question currentQuestion = quiz.getQuestion(i); // get question
             currentQuestion.shuffleAnswers(); // randomize answers order
-            System.out.println("\nQuestion " + (i+1) + ":\n------------\n" + currentQuestion); // show question
+            System.out.println("\nQuestion " + (i+1) + " of " + NUMBER_OF_QUESTIONS +
+                    ":\n----------------\n" + currentQuestion); // show question
 
             // get user response
             while (true) {
                 System.out.print("Enter your answer: ");
-                var response = scanner.nextLine();
-                if (response.equals("0") || response.equals("1") || response.equals("2") || response.equals("3")) {
-                    int responseInt = Integer.parseInt(response);
-                    user.addAnswer(responseInt); // add answer to user answers for later use
 
-                    if (currentQuestion.getCorrectAnswer().equals(currentQuestion.getPossibleAnswer(responseInt))) {
-                        quiz.setScore(quiz.getScore() + 1); // increment quiz score
+                int response;
+                try {
+                    response = Integer.parseInt(scanner.nextLine());
+                } catch (NumberFormatException e) {
+                    continue;
+                }
+
+                if (response >= 0 && response < currentQuestion.getPossibleAnswersSize()) {
+                    user.addAnswer(response); // add answer to user answers for later use
+
+                    // increment quiz score if correct answer
+                    if (currentQuestion.getCorrectAnswer().equals(currentQuestion.getPossibleAnswer(response))) {
+                        quiz.setScore(quiz.getScore() + 1);
                     }
 
                     break;
@@ -78,7 +75,7 @@ public class QuizApplication {
             }
         }
 
-        System.out.println("\nQuiz over!, your score is: " + quiz.getScore() + "/5");
+        System.out.println("\nQuiz over!, your score is: " + quiz.getScore() + "/" + NUMBER_OF_QUESTIONS);
 
         System.out.print("Do you want to see the answers? (y/n) ");
         var response = scanner.nextLine();
@@ -108,7 +105,7 @@ public class QuizApplication {
                 System.out.println("Starting quiz...");
                 gameLoop();
 
-                // reset quiz
+                // reset
                 quiz.setScore(0);
                 user.resetAnswers();
                 System.out.print("Do you want to take another quiz? (y/n) ");
